@@ -13,7 +13,7 @@ This document states what users of the typo3-extension-upgrade skill can and can
 | Checkpoints | `skills/typo3-extension-upgrade/checkpoints.yaml` | No. Data read by an assessment runner. |
 | Scan script | `skills/typo3-extension-upgrade/scripts/scan-deprecations.sh` | Yes. Bash, run by the user or the agent against an extension directory. |
 | Configuration templates | `skills/typo3-extension-upgrade/assets/` | Not in this repository. Rector, Fractor, PHPStan, PHPUnit and PHP-CS-Fixer configuration a user copies into an extension; `rector.php`, `fractor.php` and `.php-cs-fixer.php` are PHP that those tools execute with the user's permissions once copied. |
-| Repository tooling | `Build/Scripts/check-plugin-version.sh`, `Build/hooks/pre-push`, `scripts/verify-harness.sh`, `evals/run-ab-test.sh`, `tests/test_scripts.py` | Yes, for maintainers and CI only. |
+| Repository tooling | `.pre-commit-config.yaml`, `scripts/verify-harness.sh`, `evals/run-ab-test.sh`, `tests/test_scripts.py` | Yes, for maintainers and CI only. |
 
 ## Security requirements
 
@@ -42,7 +42,7 @@ Boundary 1 lies between the scan script and the analysed extension: file content
 ### 2. Delivered content is the reviewed content
 
 - Releases are built by `.github/workflows/release.yml`, which calls the `netresearch/skill-repo-skill` release workflow with `id-token: write` and `attestations: write`. That workflow signs `SHA256SUMS.txt` keyless with `cosign sign-blob` and attests the release archives and checksums with `actions/attest-build-provenance`.
-- `Build/hooks/pre-push` (enabled by `.envrc` through `core.hooksPath`) runs `Build/Scripts/check-plugin-version.sh`, which refuses a push where a semver tag at `HEAD` disagrees with the version in `.claude-plugin/plugin.json`. The shared Skill Validation job checks that `plugin.json` and `.claude-plugin/plugin.json` agree.
+- The release workflow stops before it builds or publishes anything when the tag differs from the version in `.claude-plugin/plugin.json`. The shared Skill Validation job checks that `plugin.json` and `.claude-plugin/plugin.json` agree.
 - `.github/workflows/scorecard.yml` runs OpenSSF Scorecard on `main` and weekly.
 
 ### 3. Pull requests run automated checks
