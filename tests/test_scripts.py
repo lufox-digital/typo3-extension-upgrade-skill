@@ -3,12 +3,11 @@
 # SPDX-FileCopyrightText: Lufox Digital GmbH
 """Behaviour tests for the shell scripts this repository ships.
 
-Covered: skills/typo3-extension-upgrade/scripts/scan-deprecations.sh,
-Build/Scripts/check-plugin-version.sh with the Build/hooks/pre-push hook that
-calls it, and scripts/verify-harness.sh. evals/run-ab-test.sh is not covered:
+Covered: skills/typo3-extension-upgrade/scripts/scan-deprecations.sh and
+scripts/verify-harness.sh. evals/run-ab-test.sh is not covered:
 it calls the `claude` CLI, which runs paid model requests.
 
-Each test builds a small TYPO3 extension, git repository or harness layout in
+Each test builds a small TYPO3 extension or harness layout in
 a temporary directory, runs one script as a subprocess and checks its exit
 code and output. Standard library only; run with
 ``python3 tests/test_scripts.py``.
@@ -24,8 +23,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SCAN = ROOT / "skills" / "typo3-extension-upgrade" / "scripts" / "scan-deprecations.sh"
-CHECK_VERSION = ROOT / "Build" / "Scripts" / "check-plugin-version.sh"
-PRE_PUSH = ROOT / "Build" / "hooks" / "pre-push"
 VERIFY_HARNESS = ROOT / "scripts" / "verify-harness.sh"
 
 # Isolate git from the developer's configuration (signing, hooks, templates).
@@ -377,60 +374,6 @@ class ScanDeprecationsTest(TempDirTestCase):
         result = self.scan()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("Query Parameter Access in Context Classes", result.stdout)
-
-
-class CheckPluginVersionTest(TempDirTestCase):
-    def setUp(self) -> None:
-        super().setUp()
-        write(
-            self.tmp / ".claude-plugin" / "plugin.json",
-            '{"name": "demo", "version": "1.2.3"}\n',
-        )
-        for cmd in (
-            ["git", "init", "-q"],
-            ["git", "add", "."],
-            ["git", "commit", "-q", "-m", "init"],
-        ):
-            result = run(cmd, cwd=self.tmp)
-            self.assertEqual(result.returncode, 0, result.stderr)
-
-    def tag(self, name: str) -> None:
-        result = run(["git", "tag", name], cwd=self.tmp)
-        self.assertEqual(result.returncode, 0, result.stderr)
-
-    def check(self) -> subprocess.CompletedProcess[str]:
-        return run(["bash", str(CHECK_VERSION)], cwd=self.tmp)
-
-    def test_untagged_head_passes(self) -> None:
-        self.assertEqual(self.check().returncode, 0)
-
-    def test_matching_tag_passes(self) -> None:
-        self.tag("v1.2.3")
-        result = self.check()
-        self.assertEqual(result.returncode, 0, result.stderr)
-
-    def test_matching_tag_without_prefix_passes(self) -> None:
-        self.tag("1.2.3")
-        self.assertEqual(self.check().returncode, 0)
-
-    def test_mismatching_tag_fails(self) -> None:
-        self.tag("v1.2.4")
-        result = self.check()
-        self.assertEqual(result.returncode, 1)
-        self.assertIn(
-            "version (1.2.3) does not match any semver tag at HEAD", result.stderr
-        )
-        self.assertIn("1.2.4", result.stderr)
-
-    def test_non_semver_tag_is_ignored(self) -> None:
-        self.tag("release-candidate")
-        self.assertEqual(self.check().returncode, 0)
-
-    def test_pre_push_hook_runs_the_check(self) -> None:
-        self.tag("v2.0.0")
-        result = run(["bash", str(PRE_PUSH)], cwd=self.tmp)
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("does not match any semver tag at HEAD", result.stderr)
 
 
 class VerifyHarnessTest(TempDirTestCase):

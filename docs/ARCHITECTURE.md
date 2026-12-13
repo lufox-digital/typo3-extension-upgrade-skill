@@ -31,15 +31,11 @@ Slash command definitions (e.g., `/assess`, `/rector`) that provide shortcut ent
 
 Test cases for validating skill quality and correctness against known upgrade scenarios.
 
-### Build (`Build/`)
-
-Git hooks and utility scripts for repository maintenance (not for target extensions). `Build/hooks/pre-push` runs `Build/Scripts/check-plugin-version.sh`, which fails when a semver tag at `HEAD` differs from the version in `.claude-plugin/plugin.json`.
-
 ### Scripts and tests
 
 - `scripts/verify-harness.sh`: local check of the agent harness (AGENTS.md, docs, workflows, hooks). CI runs its own inline checks through `harness-verify.yml`, not this script.
 - `evals/run-ab-test.sh`: compares answers of the `claude` CLI with and without the skill for the prompts in `evals/evals.json`. It runs paid model requests and is started by hand only.
-- `tests/test_scripts.py`: behaviour tests for `scan-deprecations.sh`, `check-plugin-version.sh` with the pre-push hook, and `verify-harness.sh`. The `Skill Tests` workflow (`.github/workflows/tests.yml`) runs them.
+- `tests/test_scripts.py`: behaviour tests for `scan-deprecations.sh` and `verify-harness.sh`. The `Skill Tests` workflow (`.github/workflows/tests.yml`) runs them.
 
 ## Data Flow
 

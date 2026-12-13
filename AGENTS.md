@@ -22,9 +22,6 @@ Agent harness for the TYPO3 extension upgrade skill repository.
 ├── evals/                            # Evaluation suite
 │   ├── evals.json
 │   └── run-ab-test.sh                # A/B run via the claude CLI (paid, manual only)
-├── Build/                            # Build tooling
-│   ├── Scripts/                      # Utility scripts
-│   └── hooks/                        # Git hooks (pre-push)
 ├── composer.json                     # Composer package (ai-agent-skill type)
 ├── docs/                             # Architecture and planning docs
 │   └── ARCHITECTURE.md
