@@ -9,16 +9,24 @@ If Rector applied changes that broke the extension:
 
 ### Immediate Recovery
 
+Commit your own work before every Rector run. Then each uncommitted change
+comes from Rector, and you can discard it without a loss.
+
 ```bash
-# Option 1: Revert all Rector changes
-git checkout -- .
+# Read what changed since that commit
+git status --short
 
-# Option 2: Revert specific files
-git diff --name-only | xargs git checkout --
+# Option 1: discard the changes of Rector, file by file
+git restore -- Classes/Path/To/File.php Classes/Other/File.php
 
-# Option 3: If already committed
+# Option 2: if already committed
 git revert HEAD
 ```
+
+If the tree also holds uncommitted work of your own, never use `git checkout -- .`
+or `git restore .`: both discard that work as well. Name only the files that Rector alone changed. In a
+file that also holds your own edits, take the changes of Rector out by hand, because
+`git restore` resets the whole file.
 
 ### Diagnose the Problem
 
