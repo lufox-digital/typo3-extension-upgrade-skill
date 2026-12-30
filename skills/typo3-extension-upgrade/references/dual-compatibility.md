@@ -31,13 +31,15 @@ When extension must support `^12.4 || ^13.4 || ^14.1`.
 **Do NOT use `UP_TO_TYPO3_13`** - it introduces v13-only APIs that break v12.
 
 ```php
-$rectorConfig->sets([
-    LevelSetList::UP_TO_PHP_82,
-    // ONLY v12 rules for dual compatibility
-    Typo3LevelSetList::UP_TO_TYPO3_12,
-    Typo3SetList::CODE_QUALITY,
-    Typo3SetList::GENERAL,
-]);
+// Only the rule sets. Take the paths and the skips from assets/rector.php.
+return RectorConfig::configure()
+    ->withPhpSets(php82: true)
+    ->withSets([
+        // ONLY v12 rules for dual compatibility
+        Typo3LevelSetList::UP_TO_TYPO3_12,
+        Typo3SetList::CODE_QUALITY,
+        Typo3SetList::GENERAL,
+    ]);
 ```
 
 ## API Compatibility Matrix
@@ -158,4 +160,4 @@ Source-verified mechanism: `Typo3LevelSetList::UP_TO_TYPO3_14` = `sets([UP_TO_TY
 
 - **`PHPUnitSetList`**: an extension whose CI matrix includes PHP 8.2/8.3 resolves PHPUnit 11 there (PHPUnit 13 needs PHP ≥ 8.4.1) — `PHPUNIT_110` is correct, a higher set emits 12/13-only test APIs that break the low cells.
 - **Fractor**: same `UP_TO` semantics as Rector — a `13.4 + 14.3` extension uses `UP_TO_TYPO3_13` in BOTH tools (one real misconfig had Rector at 13 but Fractor at 14). Caveat: config migrations are sometimes more BC-tolerant than code — check per rule before assuming breakage.
-- **`LevelSetList::UP_TO_PHP_XX`** / `withPhpVersion()`: the PHP floor, same reasoning.
+- **`withPhpSets(php82: true)`** / `withPhpVersion()`: the PHP floor, same reasoning. Do not use `LevelSetList::UP_TO_PHP_*`: these sets are empty from Rector 2.9.7 on, so no PHP migration runs. Rector then prints only a warning and ends with exit code 0.

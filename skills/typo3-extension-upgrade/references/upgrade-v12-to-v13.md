@@ -27,12 +27,14 @@
 ## Rector Configuration
 
 ```php
-$rectorConfig->sets([
-    LevelSetList::UP_TO_PHP_82,
-    Typo3LevelSetList::UP_TO_TYPO3_13,
-    Typo3SetList::CODE_QUALITY,
-    Typo3SetList::GENERAL,
-]);
+// Only the rule sets. Take the paths and the skips from assets/rector.php.
+return RectorConfig::configure()
+    ->withPhpSets(php82: true)
+    ->withSets([
+        Typo3LevelSetList::UP_TO_TYPO3_13,
+        Typo3SetList::CODE_QUALITY,
+        Typo3SetList::GENERAL,
+    ]);
 ```
 
 ## Key Breaking Changes

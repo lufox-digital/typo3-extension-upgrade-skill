@@ -73,12 +73,14 @@ See companion file `dual-compatibility.md` and also the typo3-conformance-skill'
 
 ```php
 // rector.php
-$rectorConfig->sets([
-    LevelSetList::UP_TO_PHP_82,
-    Typo3LevelSetList::UP_TO_TYPO3_14,
-    Typo3SetList::CODE_QUALITY,
-    Typo3SetList::GENERAL,
-]);
+// Only the rule sets. Take the paths and the skips from assets/rector.php.
+return RectorConfig::configure()
+    ->withPhpSets(php82: true)
+    ->withSets([
+        Typo3LevelSetList::UP_TO_TYPO3_14,
+        Typo3SetList::CODE_QUALITY,
+        Typo3SetList::GENERAL,
+    ]);
 ```
 
 **New in v14 Rector CLI:**

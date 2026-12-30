@@ -60,7 +60,7 @@ Check ALL files with hardcoded PHP/TYPO3 versions before starting:
 - [ ] `.github/workflows/*.yml` (PHP version matrix)
 - [ ] `.ddev/config.yaml` (php_version)
 - [ ] `Dockerfile`, `docker-compose.yml`
-- [ ] `rector.php` (LevelSetList, SetList)
+- [ ] `rector.php` (`withPhpSets()`, `Typo3LevelSetList`, `SetList`)
 - [ ] `fractor.php` (Typo3LevelSetList)
 - [ ] `phpstan.neon` (phpVersion)
 - [ ] `Build/phpstan/*.neon`
