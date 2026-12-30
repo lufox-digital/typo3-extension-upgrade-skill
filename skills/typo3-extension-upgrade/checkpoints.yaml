@@ -145,10 +145,10 @@ mechanical:
         done
       fi
       [ -z "$cfg" ] && exit 0
-      grep -q "UP_TO_PHP_" "$cfg" && exit 0
+      grep -qE "withPhpSets\(|withPhpLevel\(" "$cfg" && exit 0
       exit 1
     severity: info
-    desc: "Rector PHP LevelSetList should be configured and target the minimum supported PHP version (the floor) — targeting the ceiling would rewrite code with newer-version syntax and break the floor. Verify the PHP ceiling statically with PHPStan/CI, not Rector"
+    desc: "Rector should load the PHP rules with withPhpSets() or withPhpLevel() and target the minimum supported PHP version (the floor) — targeting the ceiling would rewrite code with newer-version syntax and break the floor. LevelSetList::UP_TO_PHP_* does not count, because these sets are empty from Rector 2.9.7 on. Verify the PHP ceiling statically with PHPStan/CI, not Rector"
 
   # === COMPOSER.JSON VERSION CONSTRAINTS ===
   - id: TU-06

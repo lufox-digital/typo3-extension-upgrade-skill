@@ -9,7 +9,7 @@ Use this when the goal is to **assess/report** — produce an upgrade estimate o
 
 A dry-run only reveals what its configured target covers. A config left on a previous version passes the "tool exists" checkpoints but silently skips the relevant migrations.
 
-- **Rector** — set `Typo3LevelSetList::UP_TO_TYPO3_<target>` for the TYPO3 migrations, and keep `LevelSetList::UP_TO_PHP_<floor>` at the **minimum** supported PHP. Targeting a higher PHP would rewrite code with newer-version syntax (e.g. typed class constants) and break the floor (checkpoints TU-56 / TU-57). When auditing without changing the repo, write a separate audit config and run with `--dry-run`.
+- **Rector** — set `Typo3LevelSetList::UP_TO_TYPO3_<target>` for the TYPO3 migrations, and keep `withPhpSets()` at the **minimum** supported PHP, for example `withPhpSets(php82: true)`. `withPhpSets()` exists only on `RectorConfig::configure()`. A config that starts with `return static function (RectorConfig $rectorConfig)` needs that form first, as in `assets/rector.php`. Targeting a higher PHP would rewrite code with newer-version syntax (e.g. typed class constants) and break the floor (checkpoints TU-56 / TU-57). When auditing without changing the repo, write a separate audit config in that form, leave the project's `rector.php` as it is, and run with `--dry-run`.
 - **PHPStan** — set `phpVersion: { min: <floor>, max: <ceiling> }` (e.g. `80200`–`80500`; range form supported since PHPStan 1.10) to verify the whole supported PHP range. This is where the PHP **ceiling** (e.g. 8.5) is checked — not in Rector.
 
 ## Cross-reference, then ticket only the remainder

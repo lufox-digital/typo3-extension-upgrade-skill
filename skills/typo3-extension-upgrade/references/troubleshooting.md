@@ -50,7 +50,7 @@ return static function (RectorConfig $rectorConfig): void {
 
 ### Common Rector Failures
 
-- **Rector prints a donation notice, lists no file and ends with exit code 1**: this is no finding in your code. `ssch/typo3-rector` 2.16.0 and 3.19.0 (December 2026) add the rule `Christmas2026` to every TYPO3 level set, and the rule ends the process. Skip it in `rector.php`: `$rectorConfig->skip([\Ssch\TYPO3Rector\Notifications\Christmas2026::class]);` In a version without the rule the entry does no harm.
+- **Rector prints a donation notice, lists no file and ends with exit code 1**: this is no finding in your code. `ssch/typo3-rector` 2.16.0 and 3.19.0 (December 2026) add the rule `Christmas2026` to every TYPO3 level set, and the rule ends the process. Skip it in `rector.php`: `->withSkip([\Ssch\TYPO3Rector\Notifications\Christmas2026::class])`, or `$rectorConfig->skip([…]);` with the same class in a config that starts with `return static function (RectorConfig $rectorConfig)`. In a version without the rule the entry does no harm.
 - **Extbase action return types**: May break if controller has custom response handling
 - **Dependency injection**: May fail with complex factory patterns
 - **Signal/slot to PSR-14**: Requires manual event class creation
