@@ -20,6 +20,7 @@ Execute Rector with TYPO3-specific rules for automated code migration.
    ```php
    <?php
    use Rector\Config\RectorConfig;
+   use Ssch\TYPO3Rector\Notifications\Christmas2026;
    use Ssch\TYPO3Rector\Set\Typo3LevelSetList;
 
    return static function (RectorConfig $rectorConfig): void {
@@ -33,6 +34,9 @@ Execute Rector with TYPO3-specific rules for automated code migration.
            Typo3LevelSetList::UP_TO_TYPO3_12,
            // or Typo3LevelSetList::UP_TO_TYPO3_13,
        ]);
+
+       // This rule prints a donation notice and ends the run with exit code 1
+       $rectorConfig->skip([Christmas2026::class]);
    };
    ```
 

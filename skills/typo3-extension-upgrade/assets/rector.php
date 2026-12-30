@@ -14,6 +14,7 @@ use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\StaticCall\RemoveParentCallWithoutParentRector;
 use Rector\Php80\Rector\Class_\ClassPropertyAssignToConstructorPromotionRector;
 use Rector\Set\ValueObject\LevelSetList;
+use Ssch\TYPO3Rector\Notifications\Christmas2026;
 use Ssch\TYPO3Rector\Set\Typo3LevelSetList;
 use Ssch\TYPO3Rector\Set\Typo3SetList;
 
@@ -53,6 +54,10 @@ return static function (RectorConfig $rectorConfig): void {
 
     // Skip rules that may cause issues or require manual review
     $rectorConfig->skip([
+        // Not a migration: prints a donation notice and ends the run with exit code 1
+        // (ssch/typo3-rector 2.16.0 and 3.19.0)
+        Christmas2026::class,
+
         // Skip constructor promotion - keep explicit property declarations for clarity
         ClassPropertyAssignToConstructorPromotionRector::class,
 
